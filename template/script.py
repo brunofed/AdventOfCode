@@ -1,6 +1,24 @@
 from csv import reader
 from pathlib import Path
 
+###### START OF ACTUAL CODE ######
+
+
+def parse_input_str(inputs_str):
+    for row in inputs_str:
+        pass
+
+
+def problem1(inputs):
+    pass
+
+
+def problem2(inputs):
+    pass
+
+
+###### END OF ACTUAL CODE ######
+
 
 def read(filename):
     file_path = Path(__file__).parent / f"{filename}.txt"
@@ -30,24 +48,6 @@ def advanced_read(
             return [line.rstrip() for line in lines]
         return [row[0] for row in reader(file)]
 
-
-###### START OF ACTUAL CODE ######
-
-
-def parse_input_str(inputs_str):
-    for row in inputs_str:
-        pass
-
-
-def problem1(inputs):
-    pass
-
-
-def problem2(inputs):
-    pass
-
-
-###### END OF ACTUAL CODE ######
 
 if __name__ == "__main__":
     expected_results = {
