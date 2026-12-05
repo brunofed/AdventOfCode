@@ -1,17 +1,11 @@
 from csv import reader
 from itertools import product
 from pathlib import Path
-from typing import Callable, NamedTuple
 
 import networkx as nx
+from tqdm import tqdm
 
 ###### START OF ACTUAL CODE ######
-
-
-class Instruction(NamedTuple):
-    function: Callable
-    value: int | None = None
-    other_value: int | None = None
 
 
 def simple_value(current, new):
@@ -51,24 +45,24 @@ def parse_input_str(inputs_str):
     for part in inputs_str.split():
         content = part[1:-1]
         try:
-            instructions.append(Instruction(simple_value, int(content)))
+            instructions.append((simple_value, int(content), None))
             continue
         except ValueError:
             pass
         if content[0] == "*":
-            instructions.append(Instruction(star, int(content[1])))
+            instructions.append((star, int(content[1]), None))
             continue
         elif content[0] == "/":
-            instructions.append(Instruction(slash, int(content[1])))
+            instructions.append((slash, int(content[1]), None))
             continue
         elif content[1:3] == "->":
-            instructions.append(Instruction(arrow, int(content[0]), int(content[3])))
+            instructions.append((arrow, int(content[0]), int(content[3])))
             continue
         elif content == "oct":
-            instructions.append(Instruction(octal))
+            instructions.append((octal, None, None))
             continue
         elif content == "bksp":
-            instructions.append(Instruction(backspace))
+            instructions.append((backspace, None, None))
             continue
         raise ValueError("unknwon instruction")
     return instructions
