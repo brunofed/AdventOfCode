@@ -11,7 +11,7 @@ def period(string):
 
     for period_length in range(1, n + 1):
         candidate_period = [None] * period_length
-        possible = True
+        correct_period = True
 
         # try to fill the first period_length entries of
         # candidate_period with the elements of string modulo period_length
@@ -26,12 +26,16 @@ def period(string):
                 # candidate_period[j] has been filled already with something else,
                 # so char is incompatible with it
                 # and it does not constitute a periodic sequence of length period_length
-                possible = False
+                correct_period = False
                 break
+            # otherwise (if the code arrives here), it means that char in position i % period_length
+            # is compatible with the assumption that candidate_period is the period of length period_length
 
-        if possible:
+        if correct_period:
+            # this period_length assumption was never falsified while processing string
             return period_length
 
+    # if no period_length works, output as the default period the length of string
     return n
 
 
