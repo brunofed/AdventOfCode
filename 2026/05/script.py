@@ -3,7 +3,6 @@ from itertools import product
 from pathlib import Path
 
 import networkx as nx
-from tqdm import tqdm
 
 ###### START OF ACTUAL CODE ######
 
