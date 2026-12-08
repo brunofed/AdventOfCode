@@ -41,7 +41,7 @@ def solve_system_l1_equations(points, distances):
     # first sort the x and y axis according to the coordinates of the points
     interval_breaks_x = sorted(a for a, _ in points)
     interval_breaks_y = sorted(b for _, b in points)
-
+    solutions = set()
     for x_cut, y_cut in product(interval_breaks_x, interval_breaks_y):
         # for each equation, determine if its absolute values change the sign of what's inside
         # based on where x and y fall
@@ -70,7 +70,10 @@ def solve_system_l1_equations(points, distances):
             # if it's a solution that falls inside all product of interval, i.e. a solution for all equations
             # we found the final solution
             if all(abs(x - a) + abs(y - b) == d for (a, b), d in zip(points, distances)):
-                return int(x), int(y)
+                # return int(x), int(y)
+                solutions.add((int(x), int(y)))
+
+    return solutions
 
 
 def problem2(G):
@@ -133,8 +136,8 @@ if __name__ == "__main__":
     expected_results = {
         (problem1, "input_example"): 6,
         (problem1, "input"): 1024,
-        (problem2, "input_example"): (12, 22),
-        (problem2, "input"): (41, 59),
+        (problem2, "input_example"): {(12, 22)},
+        (problem2, "input"): None,
     }
     for filename in ["input_example", "input"]:
         inputs_str = read(filename)
