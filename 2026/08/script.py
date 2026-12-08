@@ -20,14 +20,14 @@ def problem1(inputs):
     for n in range(steps):
         start = n
         end = 2 * n
-        password += "".join(reversed(password[start : end + 1]))
+        password += "".join(reversed(password[start : end + 1]))  # don't trust the string[start:end:-1] syntax!
     return password[password_start - 1 : password_start + password_length - 1]
 
 
 def problem2(inputs):
     seed, password_start, password_length = inputs
     password_start += 100000000000000
-    pass
+    l = len(seed)
 
 
 ###### END OF ACTUAL CODE ######
